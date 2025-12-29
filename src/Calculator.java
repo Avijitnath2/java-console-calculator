@@ -1,7 +1,18 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-class Basic_calculations {
+class BasicCalculations {
+    static double getValue(Scanner sc, String message) {
+        while (true) {
+            try {
+                System.out.print(message);
+                return sc.nextDouble();
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input. Please enter a numeric value.");
+                sc.next();
+            }
+        }
+    }
     static double summation(double num1, double num2){
         return (num1 + num2);
     }
@@ -37,75 +48,64 @@ public class Calculator {
             System.out.println("5. Modulo (%)");
             System.out.println("6. Exit\n\n");
             try {
-                System.out.print("Enter a number: ");
+                System.out.print("Enter your choice: ");
                 choice = sc.nextInt();
 
             } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please enter an integer value.\n");
+                System.out.println("Invalid input. Please enter a numeric value.\n");
                 sc.next();
                 continue;
             }
             
             switch (choice){
                 case 1:
-                    System.out.print("Enter the first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter the second number: ");
-                    num2 = sc.nextDouble();
-                    result = Basic_calculations.summation(num1, num2);
+                    num1 = BasicCalculations.getValue(sc,"Enter the first number: ");
+                    num2 = BasicCalculations.getValue(sc,"Enter the second number: ");
+                    result = BasicCalculations.summation(num1, num2);
                     System.out.println("Result: " + result);
                     break;
                 case 2:
-                    System.out.print("Enter the first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter the second number: ");
-                    num2 = sc.nextDouble();
-                    result = Basic_calculations.subtraction(num1, num2);
+                    num1 = BasicCalculations.getValue(sc,"Enter the first number: ");
+                    num2 = BasicCalculations.getValue(sc,"Enter the second number: ");
+                    result = BasicCalculations.subtraction(num1, num2);
                     System.out.println("Result: " + result);
                     break;
                 case 3:
-                    System.out.print("Enter the first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter the second number: ");
-                    num2 = sc.nextDouble();
-                    result = Basic_calculations.multiplication(num1, num2);
+                    num1 = BasicCalculations.getValue(sc,"Enter the first number: ");
+                    num2 = BasicCalculations.getValue(sc,"Enter the second number: ");
+                    result = BasicCalculations.multiplication(num1, num2);
                     System.out.println("Result: " + result);
                     break;
                 case 4:
-                    System.out.print("Enter the first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter the second number: ");
-                    num2 = sc.nextDouble();
+                    num1 = BasicCalculations.getValue(sc,"Enter the first number: ");
+                    num2 = BasicCalculations.getValue(sc,"Enter the second number: ");
                     if (num2 == 0){
                         System.out.println("Division by zero not possible.");
                     }
                     else{
-                        result = Basic_calculations.division(num1, num2);
+                        result = BasicCalculations.division(num1, num2);
                         System.out.println("Result: " + result);
                     }
                     break;
                 case 5:
-                    System.out.print("Enter the first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter the second number: ");
-                    num2 = sc.nextDouble();
+                    num1 = BasicCalculations.getValue(sc,"Enter the first number: ");
+                    num2 = BasicCalculations.getValue(sc,"Enter the second number: ");
                     if (num2 == 0){
                         System.out.println("Modulo by zero not possible.");
                     }
                     else{
-                        result = Basic_calculations.modulo(num1, num2);
+                        result = BasicCalculations.modulo(num1, num2);
                         System.out.println("Result: " + result);
                     }
                     break;
                 case 6:
                     System.out.println("Calculator Shutting Down...\n");
-                    sc.close();
                     break;
                 default:
                     System.out.println("Bogus Mode!\n");
             }
 
         }while (choice != 6);
-        
+        sc.close();
     }
 }
